@@ -15,7 +15,8 @@
 // other people in it, and makes any subject look found rather than posed.
 //
 // The gate caps the whole entry.txt at 140 characters, so the two lines
-// together (with their newlines) stay under it.
+// together (with their newlines) stay under it. The guards below also
+// keep the {subject} slot in place, since reuse is the whole point.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -34,6 +35,9 @@ if (entry.length > 140) {
 }
 if (prompt.includes("\n") || detail.includes("\n")) {
   throw new Error("entry must be exactly two lines");
+}
+if (!prompt.includes("{subject}") || detail.trim().length === 0) {
+  throw new Error("prompt must keep its {subject} slot and name a detail");
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
